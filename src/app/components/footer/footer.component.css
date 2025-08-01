@@ -1,0 +1,13 @@
+footer {
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Additional styling for the highlighted quote */
+[appHighlight] {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+[appHighlight]:hover {
+  transform: scale(1.05);
+}
