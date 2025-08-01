@@ -1,5 +1,5 @@
 trigger:
-- master  # or main
+- main  # or main
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -32,6 +32,6 @@ steps:
 
 - task: AzureWebApp@1
   inputs:
-    azureSubscription: 'AzureConnection'  # Your service connection name
+    azureSubscription: 'BookApiConnection'  # Your service connection name
     appName: 'bookapi-angular'            # Azure Web App name
     package: '$(Build.ArtifactStagingDirectory)/bookapi.zip'
