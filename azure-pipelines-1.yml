@@ -1,7 +1,7 @@
 trigger:
   branches:
     include:
-      - main  # or your branch name
+      - main
 
 pool:
   vmImage: 'ubuntu-latest'
@@ -11,6 +11,8 @@ variables:
   outputDir: '$(System.DefaultWorkingDirectory)/dist/book-management-app'
 
 steps:
+- checkout: self
+
 - task: NodeTool@0
   inputs:
     versionSpec: '18.x'
@@ -34,15 +36,10 @@ steps:
     ArtifactName: 'angular-dist'
   displayName: 'Publish artifact'
 
-# Optional: Deploy to Azure App Service
 - task: AzureWebApp@1
   inputs:
     azureSubscription: 'my-azure-connection'
     appType: 'webApp'
-- task: DotNetCoreCLI@2
-  inputs:
-    azureSubscription: 'my-azure-connection'
-    command: 'build'
     appName: 'angularliveapp'
     package: '$(Build.ArtifactStagingDirectory)'
   displayName: 'Deploy to Azure App Service'
