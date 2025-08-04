@@ -1,0 +1,45 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  buildConfiguration: 'production'
+  outputDir: '$(System.DefaultWorkingDirectory)/dist/book-management-app'
+
+steps:
+- checkout: self
+
+- task: NodeTool@0
+  inputs:
+    versionSpec: '18.x'
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install
+    npm run build -- --configuration $(buildConfiguration)
+  displayName: 'Install & Build Angular App'
+
+- task: CopyFiles@2
+  inputs:
+    SourceFolder: '$(outputDir)'
+    Contents: '**'
+    TargetFolder: '$(Build.ArtifactStagingDirectory)'
+  displayName: 'Copy files to artifact staging'
+
+- task: PublishBuildArtifacts@1
+  inputs:
+    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+    ArtifactName: 'angular-dist'
+  displayName: 'Publish artifact'
+
+- task: AzureWebApp@1
+  inputs:
+    azureSubscription: 'my-azure-connection'
+    appType: 'webApp'
+    appName: 'angularliveapp'
+    package: '$(Build.ArtifactStagingDirectory)'
+  displayName: 'Deploy to Azure App Service'
