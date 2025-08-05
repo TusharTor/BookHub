@@ -18,7 +18,7 @@ steps:
 
 - task: CopyFiles@2
   inputs:
-    SourceFolder: 'dist/book-management'  # Update if folder name differs
+    SourceFolder: 'dist/book-management-app'  # Update if folder name differs
     Contents: '**'
     TargetFolder: '$(Build.ArtifactStagingDirectory)'
 
@@ -32,6 +32,6 @@ steps:
 
 - task: AzureWebApp@1
   inputs:
-    azureSubscription: 'BookApiConnection'  # Your service connection name
-    appName: 'bookapi-angular'            # Azure Web App name
+    azureSubscription: 'my-azure-connection01'  # Your service connection name
+    appName: 'angularliveapp'            # Azure Web App name
     package: '$(Build.ArtifactStagingDirectory)/bookapi.zip'
