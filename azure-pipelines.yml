@@ -32,7 +32,7 @@ steps:
 
 - task: AzureWebApp@1
   inputs:
-    azureSubscription: 'my-azure-connection1'  # Your service connection name
+    azureSubscription: 'my-azure-connection'  # Your service connection name
 - task: NodeTool@0
   inputs:
     versionSource: 'spec'
