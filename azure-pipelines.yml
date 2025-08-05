@@ -32,6 +32,13 @@ steps:
 
 - task: AzureWebApp@1
   inputs:
-    azureSubscription: 'my-azure-connection01'  # Your service connection name
+    azureSubscription: 'my-azure-connection1'  # Your service connection name
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '16.x'
+- task: NodeTaskRunnerInstaller@0
+  inputs:
+    nodeVersion: '16'
     appName: 'angularliveapp'            # Azure Web App name
     package: '$(Build.ArtifactStagingDirectory)/bookapi.zip'
